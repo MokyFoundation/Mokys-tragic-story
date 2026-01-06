@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moky the Monkey 🐒 | Restore His Dream</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #0b1220, #020617);
+      color: #e5e7eb;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 5rem 1.5rem 6rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #1e293b, #020617);
+      position: relative;
+    }
+    header h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.75rem;
+    }
+    header p {
+      font-size: 1.25rem;
+      color: #cbd5f5;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: #facc15;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+    main {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.75rem;
+    }
+    @media (max-width: 850px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #020617;
+      border-radius: 1.5rem;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.65);
+      padding: 2.25rem;
+      position: relative;
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 2.1rem;
+    }
+    .story p {
+      line-height: 1.75;
+      color: #d1d5db;
+    }
+    .image-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+    }
+    .image-wrap img {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 1.25rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.75);
+      animation: float 4s ease-in-out infinite;
+    }
+    .image-wrap span {
+      font-size: 0.95rem;
+      color: #9ca3af;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .donate {
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+    .banana-count {
+      font-size: 1.6rem;
+      margin: 1rem 0 0.25rem;
+    }
+    .goal {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 1rem;
+    }
+    .bar {
+      width: 100%;
+      max-width: 420px;
+      height: 14px;
+      background: #111827;
+      border-radius: 999px;
+      margin: 0.75rem auto 1.75rem;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #facc15, #fde047);
+      transition: width 0.3s ease;
+    }
+    button {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #422006;
+      border: none;
+      padding: 1rem 2.2rem;
+      font-size: 1.15rem;
+      font-weight: bold;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 12px 24px rgba(250,204,21,0.4);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(250,204,21,0.5);
+    }
+    .note {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem 3rem;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+    .banana {
+      position: fixed;
+      top: -50px;
+      font-size: 2rem;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">THE MOKY FOUNDATION</div>
+    <h1>Moky the Monkey 🐒</h1>
+    <p>
+      One banana. One mistake. One dream lost in the darkness of a well.
+    </p>
+  </header>
+
+  <main>
+    <section class="card story">
+      <h2>His Tragedy</h2>
+      <p>
+        Moky is a small monkey with a heart full of dreams. Every day he packed his tiny backpack and carried his banana — not just food, but hope.
+      </p>
+      <p>
+        One quiet afternoon, Moky leaned too far over an old stone well. The banana slipped from his hands and vanished into the darkness below.
+      </p>
+      <p>
+        Now Moky stands still, looking up, wondering how something so small could take everything away.
+      </p>
+    </section>
+
+    <section class="card image-wrap">
+      <img src="https://raw.githubusercontent.com/openai-llm-assets/moky-assets/main/moky.jpeg" alt="Moky the Monkey staring up after losing his banana" onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';" />
+      <div id="imgFallback" style="display:none; font-size:4rem;">🐒🍌</div>
+      <span>Moky’s moment after the tragedy (still holding the peel)</span>
+    </section>
+
+    <section class="card donate">
+      <h2>Help Moky Get a New Banana 🍌</h2>
+      <p>A single banana can restore hope.</p>
+      <div class="banana-count" id="bananaCount">0 / 10 Bananas</div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <button onclick="window.location.href='https://donate.stripe.com/test_00g000000000000000';">Donate a Banana ($1)</button>
+      <div class="note">Real donation via Stripe (test link — replace with your own)</div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Moky Foundation. Every dream deserves a second banana.
+  </footer>
+
+  <audio id="bgm" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c1c6d1f5a.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let bananas = 0;
+    const goal = 10;
+    const audio = document.getElementById('bgm');
+    audio.volume = 0.2;
+    audio.play().catch(()=>{});
+
+    function donateBanana() {
+      if (bananas >= goal) return;
+      bananas++;
+      document.getElementById('bananaCount').textContent = `${bananas} / ${goal} Bananas`;
+      document.getElementById('fill').style.width = `${(bananas/goal)*100}%`;
+
+      const b = document.createElement('div');
+      b.className = 'banana';
+      b.textContent = '🍌';
+      b.style.left = Math.random() * 100 + 'vw';
+      b.style.animationDuration = 2 + Math.random()*2 + 's';
+      document.body.appendChild(b);
+      setTimeout(()=>b.remove(), 4000);
+    }
+  </script>
+</body>
+</html>
